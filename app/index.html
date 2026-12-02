@@ -402,6 +402,14 @@ function onScroll(){
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
 onScroll();
+
+// logo and "Get the app" scroll to the very top. Anchor links are unreliable in iOS Safari
+// (same hash twice does nothing, fixed nav), so scroll explicitly.
+$('a[href="#top"],a[href="#get"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  scrollTo({top:0,left:0,behavior:'smooth'});
+  history.replaceState(null,'',location.pathname+location.search);
+}));
 })();
 </script>
 </body>
